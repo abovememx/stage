@@ -237,3 +237,30 @@ body:not(.privacy-document)>main:has(.session-tools){padding-top:max(18px,env(sa
 [data-theme=light] #console .deckident b {background:#34415d}
 [data-theme=light] #console .control.play {border-color:#34415d70;box-shadow:0 2px 6px #1625441a}
 [data-theme=light] #console :is(#cutA,#cutB) {color:#34415d}
+
+/* Central signature */
+#mixerPanel .mixerbottom{flex-direction:column;justify-content:center;align-items:center;gap:9px;text-align:center}
+#mixerPanel #panic{display:flex;align-items:center;justify-content:center;text-align:center;line-height:1;letter-spacing:.08em;padding:0;width:min(100%,154px);height:40px;font-size:12px;margin-inline:auto}
+#mixerPanel .mixer-brand{width:100%;align-items:center;justify-content:center;text-align:center;gap:4px;padding:12px 0 2px;background:radial-gradient(ellipse at center,#458dfa16,transparent 72%)}
+#mixerPanel .mixer-brand .app-mark{width:clamp(66px,5.8vw,84px);height:auto;aspect-ratio:1}
+#mixerPanel .identity-title h1{font-size:clamp(23px,2vw,29px);line-height:1.15;letter-spacing:-.044em;text-align:center;white-space:nowrap}
+#mixerPanel .identity-title{width:100%;text-align:center}
+#console .ytwarning,.yt-note,.yt-search-error{text-align:center}
+.stage-footer :is(.footer-top,.footer-legal,.footer-bottom,.footer-brand){justify-content:center;align-items:center;text-align:center}
+.stage-footer .footer-top{display:flex;flex-direction:column;gap:8px}
+.stage-footer .footer-legal :is(a,button){justify-content:center;text-align:center}
+.stage-footer .footer-bottom{flex-wrap:wrap;column-gap:28px}
+@media(min-width:951px){
+ #mixerPanel .levels{margin-block:5px}
+ #mixerPanel .mixerbottom{margin:8px 0 12px}
+ #console .deck:not(.yt-active){display:flex;flex-direction:column}
+ #console .deck:not(.yt-active) .wavewrap{flex:auto;max-height:210px}
+}
+@media(max-width:950px){#mixerPanel .mixer-brand .app-mark{width:76px}#mixerPanel .identity-title h1{font-size:27px}}
+@media(min-width:701px) and (max-width:950px){
+ #mixerPanel .levels{grid-row:2/7;grid-column:1}
+ #mixerPanel .eqs{grid-column:2;margin-top:0}
+ #mixerPanel .mixer-brand{margin-top:0;padding-top:7px;gap:2px}
+ #mixerPanel .mixer-brand .app-mark{width:66px}
+ #mixerPanel .mixerbottom{gap:5px;margin:0}
+}

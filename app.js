@@ -39,12 +39,15 @@ function mixGain(i){
  return Math.sin((i?p:1-p)*Math.PI/2);
 }
 function renderCross(){
- const x=+$('crossfade').value/100;
+ const bar=$('crossfade');
+ if(isPad && +bar.value<=2)bar.value=0;
+ if(isPad && +bar.value>=98)bar.value=100;
+ const x=+bar.value/100;
  const target=isPad?x*x/(x*x+(1-x)**2):x;
  const now=performance.now();
  const step=Math.min(24,Math.max(0,now-lastMix))/420;
  lastMix=now;
- if(!isPad||phase===null||Math.abs(target-phase)<=step)phase=target;
+ if(!isPad||x===0||x===1||phase===null||Math.abs(target-phase)<=step)phase=target;
  else phase+=Math.sign(target-phase)*step;
  if(phase!==target&&!mixFrame)mixFrame=requestAnimationFrame(()=>{mixFrame=0;renderCross()});
  const m=+$('master').value/100;
@@ -138,10 +141,25 @@ function syncYTMute(d){
  const recent=Date.now()-ytGestureAt<1500;
  if(!d.ytWantMute&&!recent){d.ytMutePending=true;return}
  const want=d.ytWantMute;
+ const player=d.yt;
+ const revision=d.muteRevision=(d.muteRevision||0)+1;
+ const current=()=>d.ytReady&&d.yt===player&&d.muteRevision===revision&&d.ytWantMute===want;
+ if(isPad&&want){
+  for(const ms of [90,260])setTimeout(()=>{
+   if(!current())return;
+   try{
+    if(!player.isMuted()||player.getVolume()!==0){
+     player.setVolume(0);
+     player.mute();
+     d.ytMuteApplied=true;
+    }
+   }catch{}
+  },ms);
+ }
  try{
   if(want){d.yt.mute()}else softEntry(d);
   d.ytMuteApplied=want;d.ytMutePending=false;
-  setTimeout(()=>{try{if(d.ytReady&&d.ytMuteApplied===want&&d.yt.isMuted()!==want){d.ytMuteApplied=null;ytHint(d,'iPadOS no permitió cambiar el sonido de '+deckLetter(d)+'. Toca el crossfader o el botón A/B para reintentar.');toast('iPadOS no cambió el sonido de '+deckLetter(d))}}catch{}setDeckState(d)},500);
+  setTimeout(()=>{try{if(current()&&d.ytMuteApplied===want&&d.yt.isMuted()!==want){d.ytMuteApplied=null;ytHint(d,'iPadOS no permitió cambiar el sonido de '+deckLetter(d)+'. Toca el crossfader o el botón A/B para reintentar.');toast('iPadOS no cambió el sonido de '+deckLetter(d))}}catch{}setDeckState(d)},500);
  }catch{}
  setDeckState(d);
 }
@@ -348,5 +366,6 @@ bar.addEventListener('pointerdown',e=>{
  follow(e);
 });
 bar.addEventListener('pointermove',follow);
+bar.addEventListener('pointerup',follow);
 bar.addEventListener('lostpointercapture',e=>{if(e.pointerId===finger)finger=null});
 }

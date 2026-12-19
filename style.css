@@ -208,3 +208,32 @@ body,button,input,select{font-kerning:normal}
 .channel.ca b,.channel.cb b{height:16px;width:100%}
 .deckident b{--mark-width:18px}
 .mobile-nav .deck-letter{--mark-width:12px}
+
+body:not(.privacy-document)>main:has(.session-tools){padding-top:max(18px,env(safe-area-inset-top))}
+.mixer-brand{grid-column:1/-1;display:flex;align-items:center;flex-direction:column;gap:3px;border-top:1px solid var(--hairline);padding-top:10px;margin-top:12px}
+.mixer-brand .officialmark{width:36px;height:36px}
+.mixer-brand .identity-title h1{font:400 16px/1.2 var(--font);letter-spacing:-.04em;margin:0;color:var(--txt)}
+@media(min-width:951px){
+ #mixerPanel{display:flex;flex-direction:column}
+ #mixerPanel .levels{margin-block:10px 8px}
+ #mixerPanel .mixerbottom{margin:10px 0}
+ #mixerPanel .mixer-brand{margin-top:auto}
+}
+@media(max-width:950px){.mixer-brand{margin-top:7px}}
+@media(min-width:951px){
+ #console .deck:not(.yt-active) .wavewrap{height:clamp(106px,9vw,134px);margin-top:22px}
+ #console .deck:not(.yt-active) .timeline{margin-block:14px 19px}
+ #console .deck:not(.yt-active) .deckfoot{margin-top:22px}
+}
+
+/* Matched deck controls */
+#console .deck { --accent:#fff; border-top-color:#fff }
+#console .deckident b, #console #cutA, #console #cutB {color:#fff}
+#console .control.play {background:#fff;color:#080719;border:1px solid #fff}
+#console .control.play .playtriangle {border-left-color:#080719}
+#console .control.play.isplaying .playtriangle {background:linear-gradient(90deg,#080719 0 36%,transparent 36% 64%,#080719 64%)}
+#console .control.play:hover {box-shadow:0 0 0 3px #ffffff35}
+[data-theme=light] #console .deck {--accent:#34415d}
+[data-theme=light] #console .deckident b {background:#34415d}
+[data-theme=light] #console .control.play {border-color:#34415d70;box-shadow:0 2px 6px #1625441a}
+[data-theme=light] #console :is(#cutA,#cutB) {color:#34415d}

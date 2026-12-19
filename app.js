@@ -111,19 +111,39 @@ for(const id of ['crossfade','volume0','volume1','master']){
  $(id).addEventListener('input',()=>{ytGestureAt=Date.now()},{capture:true});
 }
 function ytCrossAudible(i,x){
+ // Guard the last tick on iPad, without pausing either player.
+ if(isPad)return i===0?x<0.99:x>0.01;
  return i===0?x<1:x>0;
 }
 function applyYTGain(d,volume){
  if(!d.ytReady||!isYT(d))return;
- const value=Math.max(0,Math.min(100,Math.round(volume)));
+ const guarded=isPad&&!ytCrossAudible(d.i,phase);
+ const value=guarded?0:Math.max(0,Math.min(100,Math.round(volume)));
  try{if(d.ytVolumeTarget!==value){if(!(appleMobile && d.ytMuteApplied && value>0))d.yt.setVolume(value);d.ytVolumeTarget=value}}catch{/* The native player may reject a volume request. */}
  if(!appleMobile)return;
  const x=+$('crossfade').value/100;
  d.ytWantMute=!(ytCrossAudible(d.i,phase??x)&&d.vol>0&&+$('master').value>0);
  syncYTMute(d);
+ if(isPad){
+  clearTimeout(d.volumeCheck);
+  const player=d.yt;
+  const check=(retry)=>{
+   if(d.yt!==player||!d.ytReady||d.ytVolumeTarget!==value)return;
+   try{
+    if(d.ytWantMute){
+     if(!player.isMuted()){player.setVolume(0);player.mute()}
+    }else if(player.getVolume()!==value){
+     player.setVolume(value);
+     if(!retry)ytHint(d,'YouTube no confirmó el volumen solicitado en '+deckLetter(d)+'.');
+    }else return;
+    if(retry)d.volumeCheck=setTimeout(()=>check(false),300);
+   }catch{}
+  };
+  d.volumeCheck=setTimeout(()=>check(true),160);
+ }
 }
 function softEntry(d){
- d.yt.setVolume(0);
+ d.yt.setVolume(isPad?d.ytVolumeTarget:0);
  d.yt.unMute();
  d.yt.setVolume(d.ytVolumeTarget);
 }

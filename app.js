@@ -33,23 +33,15 @@ async function initAudio(){if(audioReady)return audioReady;audioReady=(async()=>
  applyMixer();if(audioCtx.state==='suspended')await audioCtx.resume();return true;})();try{return await audioReady}catch(e){audioReady=null;throw e}}
 async function ensureAudio(){try{await initAudio();if(audioCtx?.state!=='running')await audioCtx.resume();return true}catch(e){toast('No se pudo inicializar el audio: '+e.message);return false}}
 // Both decks follow one angle, even during fast reversals.
-let phase=null, mixFrame=0, lastMix=0;
+let phase=0;
 function mixGain(i){
  const p=phase??0;
  return Math.sin((i?p:1-p)*Math.PI/2);
 }
 function renderCross(){
  const bar=$('crossfade');
- if(isPad && +bar.value<=2)bar.value=0;
- if(isPad && +bar.value>=98)bar.value=100;
  const x=+bar.value/100;
- const target=isPad?x*x/(x*x+(1-x)**2):x;
- const now=performance.now();
- const step=Math.min(24,Math.max(0,now-lastMix))/420;
- lastMix=now;
- if(!isPad||x===0||x===1||phase===null||Math.abs(target-phase)<=step)phase=target;
- else phase+=Math.sign(target-phase)*step;
- if(phase!==target&&!mixFrame)mixFrame=requestAnimationFrame(()=>{mixFrame=0;renderCross()});
+ phase=x;
  const m=+$('master').value/100;
  $('mixval').textContent=x===0?'A':x===1?'B':Math.round(100-x*100)+' / '+Math.round(x*100);
  decks.forEach((d,i)=>{
@@ -170,6 +162,7 @@ function observeYTState(d,next){
  d.ytState=next;
 
  if(next===1){
+  if(isPad&&d.ytWantMute){d.ytMuteApplied=null;d.ytVolumeTarget=null;applyYTGain(d,0)}
   clearYTStart(d);d.ytLastStart=now;d.ytEnded=false;
   ytHint(d,appleMobile?'Reproduciendo. Puedes preparar el otro Deck sin cerrar este video.':defaultYTHint(d));
   if(appleMobile&&isYT(other)&&other.ytLastPause&&now-other.ytLastPause<2500&&now-other.ytManualPause>2500){

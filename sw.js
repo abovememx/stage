@@ -1,5 +1,5 @@
-const CACHE='above-stage-portable-stage-u5';
-const ASSETS=['style.css?v=stage-u5','app.js?v=stage-u5','wake.js?v=stage-u5','theme-init.js','pitch.js','manifest.webmanifest','icon-192.png','icon-512.png','abme-isotipo.png','abme-appicon.png','fonts/poppins-regular.ttf','fonts/poppins-bold.ttf'];
+const CACHE='above-stage-portable-stage-u7';
+const ASSETS=['style.css?v=stage-u7','app.js?v=stage-u7','wake.js?v=stage-u7','theme-init.js','pitch.js','manifest.webmanifest','icon-192.png','icon-512.png','abme-isotipo.png','abme-appicon.png','fonts/poppins-regular.ttf','fonts/poppins-bold.ttf'];
 const ownAssets=new Set(ASSETS.map(asset=>new URL(asset,self.registration.scope).href));
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('above-stage-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

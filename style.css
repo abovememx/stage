@@ -150,7 +150,7 @@ main{padding-top:12px}.session-tools{display:flex;align-items:center;justify-con
 /* iPad YouTube crossfade: large touch targets and mode switch. */
 .crosslabels button{min-height:44px;min-width:56px;color:var(--label);font-size:13px}
 .crosslabels button:first-child{color:var(--a)}.crosslabels button:last-child{color:var(--b)}
-.ytcross{margin-top:10px;display:grid;gap:7px;font-size:11px;color:var(--label)}
+
 .seg{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--hairline);border-radius:999px;overflow:hidden}
 .seg button{min-height:42px;background:transparent;border:0;color:inherit;font-size:12px}
 .seg button[aria-pressed=true]{background:var(--txt);color:var(--bg)}

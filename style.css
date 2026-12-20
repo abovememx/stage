@@ -264,3 +264,35 @@ body:not(.privacy-document)>main:has(.session-tools){padding-top:max(18px,env(sa
  #mixerPanel .mixer-brand .app-mark{width:66px}
  #mixerPanel .mixerbottom{gap:5px;margin:0}
 }
+
+.stage-signature{display:grid;place-items:center;margin:0;color:#fff;line-height:1}
+.stage-signature svg{width:clamp(138px,12vw,176px);display:block;height:auto}
+[data-theme=light] .stage-signature{color:#0a1232}
+#mixerPanel .mixer-online{text-align:center;text-wrap:balance}
+@media(min-width:951px){
+ #console{grid-template-rows:auto 1fr}
+ #deckA{grid-area:1/1/3/2}
+ #deckB{grid-area:1/3/3/4}
+ .stage-signature{grid-area:1/2/2/3}
+ #mixerPanel{grid-area:2/2/3/3;padding-block:14px;justify-content:space-between}
+ #mixerPanel .mixerbottom{margin-bottom:0}
+ #console .deck:not(.yt-active) .wavewrap{height:94px;max-height:none}
+}
+@media(max-width:950px){
+ .stage-signature{grid-column:1/-1;grid-row:2}
+ #mixerPanel{grid-row:3}
+}
+@media(max-width:700px){
+ #console #deckA{grid-area:1/1}
+ #console #deckB{grid-area:2/1}
+ .stage-signature{grid-row:3}
+ #mixerPanel{grid-row:4}
+}
+@media(min-width:951px) and (max-width:1140px){
+ #console .tracktext h2{font-size:18px}
+ #console .tracktext p{font-size:12px}
+}
+@media(min-width:951px){
+ #console:has(.yt-active) #mixerPanel .levels{flex:1;align-items:center;max-height:202px}
+ #console:has(.yt-active) .stage-signature svg{width:clamp(150px,13vw,182px)}
+}

@@ -328,3 +328,23 @@ body .toggle input:checked + .switch{background:var(--stage-blue);border-color:v
 .ytdeck:not(.lyrics-expanded) .yt-lyricstitle::after{content:"YouTube";color:var(--txt)}
 #console .deck .tracktext h2{white-space:normal;overflow-wrap:anywhere;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;letter-spacing:-.025em}
 #console .tracktext p:empty{display:none}
+
+/* Stage U21 · Mezclador claro */
+[data-theme=light] #console #mixerPanel{background:linear-gradient(#fff,#f7f8fe);border-color:#cbd1e1;color:#11162f;box-shadow:0 10px 28px #1420510d}
+[data-theme=light] #mixerPanel #dj article{--c:#161d40}
+[data-theme=light] #mixerPanel #dj article:nth-child(2){--c:var(--stage-blue)}
+[data-theme=light] #dj strong svg g{stroke:currentColor}
+[data-theme=light] #mixerPanel #dj :is(small,#mixval){color:#475071}
+[data-theme=light] #mixerPanel #dj :is(.eq output,#eqreset){color:#30378d}
+[data-theme=light] #mixerPanel #dj #cuts button:is(#cutA,#cutB,#center){color:#101735}
+[data-theme=light] #mixerPanel #dj hr{border-color:#d6dbeb}
+[data-theme=light] #mixerPanel #dj .djtrack{background:linear-gradient(to top,var(--c) var(--p),#e5e8f2 var(--p));box-shadow:0 0 0 1px #b6bdd3}
+[data-theme=light] #mixerPanel #dj .djcross:before{background:#e1e4ef;box-shadow:inset 0 1px 3px #15173e26,0 0 0 1px #afb7cd}
+[data-theme=light] #mixerPanel #dj .djcap{box-shadow:0 3px 5px #18214336,0 0 0 1px #929bb9}
+[data-theme=light] #mixerPanel #dj .djled div{box-shadow:0 -200px 0 200px #e6e9f3f5}
+[data-theme=light] #mixerPanel #dj .djled{background:linear-gradient(to top,#08ad72 63%,#efac08 63% 84%,#e8354a 84%)}
+[data-theme=light] #mixerPanel #dj .air{background:#eef0f8;color:#4d5672!important;border-color:#ccd2e5}
+[data-theme=light] #mixerPanel #dj .air.live,[data-theme=light] body #console .deck .air.live{background:#dcfaed;color:#006943!important;border-color:#65c9a3}
+[data-theme=light] #mixerPanel #dj .djdial{background:conic-gradient(from 225deg,var(--stage-blue) var(--ang),#cdd3e6 var(--ang) 270deg,transparent 270deg)}
+[data-theme=light] #mixerPanel #dj .djdial:before{border-color:#fafbff;background:linear-gradient(#fff,#dbe0ef);box-shadow:inset 0 0 0 1px #bec5dc,0 3px 5px #20295629}
+[data-theme=light] #mixerPanel #dj .djdial:after{background:#151b3b}

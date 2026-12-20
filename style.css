@@ -261,7 +261,7 @@ main{padding-top:12px}.session-tools{display:flex;align-items:center;justify-con
 }
 .stage-footer #ytMixerNote{margin:0 auto 18px;max-width:70ch;color:var(--muted);text-align:center;text-wrap:balance;font-size:12px;line-height:1.55}
 
-:root{--deck-stem:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBzdHJva2U9ImJsYWNrIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjExLjUiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTYiIHI9IjIwIi8+PHBhdGggZD0iTTMwIDU2VjAiLz48L2c+PC9zdmc+)}
+:root{--deck-stem:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIj48ZyBzdHJva2U9ImJsYWNrIiBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjExLjUiPjxjaXJjbGUgY3g9IjUwIiBjeT0iNTAiIHI9IjIwIi8+PHBhdGggZD0iTTMwIDc1VjAiLz48L2c+PC9zdmc+)}
 /* A and B share one circular stencil. Keep the original accessible names. */
 :is(.deckident b,.mobile-nav .deck-letter,[data-lib=load0],[data-lib=load1],#cutA,#cutB,.channel.ca b,.channel.cb b,[data-ytaction=A],[data-ytaction=B],#ytloadA,#ytloadB){
  --diameter:100%;position:relative;font-size:0!important;line-height:0;letter-spacing:0;
